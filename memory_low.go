@@ -21,7 +21,7 @@ const (
 	// chunk; larger chunks are released after draining.
 	tcpReusableSendChunkLimit = 16 * 1024
 	// udpDefaultReceiveCapacity bounds default per-socket queued UDP datagrams
-	// to 256 KiB instead of 4 MiB so many stalled UDP/QUIC sockets cannot
-	// exhaust tight process memory limits unless explicitly overridden.
-	udpDefaultReceiveCapacity = 256 * 1024
+	// to 512 KiB instead of 4 MiB so many stalled UDP/QUIC sockets cannot
+	// exhaust tight process memory limits while avoiding drops on WAN QUIC bursts.
+	udpDefaultReceiveCapacity = 512 * 1024
 )

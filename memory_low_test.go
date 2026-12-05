@@ -71,13 +71,13 @@ func TestLowMemoryUDPDefaultReceiveCapacity(t *testing.T) {
 	defer conn.Close()
 
 	udpConn := conn.(*UDPConn)
-	if got := udpConn.Info().ReceiveQueueCapacity; got != 256*1024 {
-		t.Fatalf("default UDP receive capacity = %d, want %d", got, 256*1024)
+	if got := udpConn.Info().ReceiveQueueCapacity; got != 512*1024 {
+		t.Fatalf("default UDP receive capacity = %d, want %d", got, 512*1024)
 	}
-	if err = udpConn.SetReadBuffer(512 * 1024); err != nil {
+	if err = udpConn.SetReadBuffer(1024 * 1024); err != nil {
 		t.Fatal(err)
 	}
-	if got := udpConn.Info().ReceiveQueueCapacity; got != 512*1024 {
-		t.Fatalf("SetReadBuffer override = %d, want %d", got, 512*1024)
+	if got := udpConn.Info().ReceiveQueueCapacity; got != 1024*1024 {
+		t.Fatalf("SetReadBuffer override = %d, want %d", got, 1024*1024)
 	}
 }

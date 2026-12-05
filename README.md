@@ -1247,7 +1247,7 @@ Building with `-tags with_low_memory` reduces idle TCP buffer retention (1 KiB
 minimum initial send chunk, 16 KiB maximum reusable acknowledged send chunk,
 32 retained drained read-chunk slots, and fitted first-chunk allocation over
 undersized small spares) and lowers the default per-socket UDP receive queue
-capacity from 4 MiB to 256 KiB. Standard builds retain the existing defaults,
+capacity from 4 MiB to 512 KiB. Standard builds retain the existing defaults,
 and explicit `Config` or per-socket buffer settings continue to take precedence.
 
 ## License
